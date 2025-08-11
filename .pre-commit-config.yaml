@@ -1,0 +1,111 @@
+repos:
+  # Built-in hooks with auto-fixing
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-added-large-files
+        args: [--maxkb=2000]
+      - id: check-merge-conflict
+      - id: debug-statements
+      - id: check-json
+        exclude: ^(dashboard/package(-lock)?\.json)$
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-case-conflict
+      - id: check-docstring-first
+      - id: check-executables-have-shebangs
+      - id: fix-byte-order-marker
+
+  # Python code formatting
+  - repo: https://github.com/psf/black
+    rev: 25.1.0
+    hooks:
+      - id: black
+        language_version: python3
+        files: ^backend/.*\.py$
+
+  # Python import sorting
+  - repo: https://github.com/pycqa/isort
+    rev: 6.0.1
+    hooks:
+      - id: isort
+        files: ^backend/.*\.py$
+        args: ["--profile", "black", "--force-single-line-imports"]
+
+  # Remove unused imports automatically
+  - repo: https://github.com/PyCQA/autoflake
+    rev: v2.3.1
+    hooks:
+      - id: autoflake
+        files: ^backend/.*\.py$
+        args:
+          - --in-place
+          - --remove-all-unused-imports
+          - --remove-unused-variables
+          - --remove-duplicate-keys
+          - --ignore-init-module-imports
+
+  # Python linting
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.3.0
+    hooks:
+      - id: flake8
+        files: ^backend/.*\.py$
+        args:
+          - --max-line-length=88
+          - --max-complexity=10
+          - --ignore=E203,W503,D104
+          - --per-file-ignores=__init__.py:F401,*/endpoints/*.py:B008,*/api/*.py:B008,main.py:D100
+        additional_dependencies:
+          - flake8-pyproject
+          - flake8-docstrings
+          - flake8-bugbear
+          - flake8-comprehensions
+
+  # JavaScript/TypeScript formatting
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v4.0.0-alpha.8
+    hooks:
+      - id: prettier
+        files: \.(js|jsx|ts|tsx|json|css|md|html)$
+        exclude: ^(dashboard/package(-lock)?\.json|dashboard/build/.*|extension/public/.*)$
+
+  # Python security linting
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.8.6
+    hooks:
+      - id: bandit
+        files: ^backend/.*\.py$
+        exclude: ^backend/tests/.*$
+        args: ["-c", "pyproject.toml"]
+
+  # Python upgrade syntax automatically
+  - repo: https://github.com/asottile/pyupgrade
+    rev: v3.20.0
+    hooks:
+      - id: pyupgrade
+        files: ^backend/.*\.py$
+        args: [--py39-plus]
+
+  # Auto-fix common Python issues (disabled due to conflicts)
+  # - repo: https://github.com/myint/docformatter
+  #   rev: v1.7.8-rc1
+  #   hooks:
+  #     - id: docformatter
+  #       files: ^backend/.*\.py$
+  #       args:
+  #         - --in-place
+  #         - --wrap-summaries=88
+  #         - --wrap-descriptions=88
+
+  # Dockerfile linting (disabled for development - re-enable for production)
+  # - repo: https://github.com/hadolint/hadolint
+  #   rev: v2.13.1-beta
+  #   hooks:
+  #     - id: hadolint-docker
+  #     files: Dockerfile.*

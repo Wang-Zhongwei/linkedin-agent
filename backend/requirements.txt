@@ -1,0 +1,42 @@
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Database
+sqlalchemy>=2.0.20
+alembic>=1.12.0
+psycopg2-binary>=2.9.5
+
+# Redis for task queue
+redis>=5.0.0
+celery>=5.3.0
+
+# AI and LangChain - using minimum versions for better compatibility
+langchain>=0.1.0
+langchain-openai>=0.0.2
+langchain-community>=0.0.10
+openai>=1.6.0
+
+# Web scraping
+playwright>=1.40.0
+beautifulsoup4>=4.12.0
+httpx>=0.25.0
+
+# Utilities
+python-dateutil>=2.8.0
+pytz>=2023.3
+
+# Development dependencies
+flake8>=7.0.0
+flake8-docstrings>=1.7.0
+flake8-bugbear>=23.12.2
+flake8-comprehensions>=3.14.0
+black>=23.12.1
+isort>=5.13.2
+bandit>=1.7.5
+pre-commit>=3.6.0

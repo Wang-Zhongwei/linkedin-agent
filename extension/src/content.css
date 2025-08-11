@@ -1,0 +1,80 @@
+/* Styles for LinkedIn AI Manager content script */
+
+.linkedin-ai-button {
+  background: linear-gradient(135deg, #0a66c2, #004182);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.linkedin-ai-button:hover {
+  background: linear-gradient(135deg, #004182, #0a66c2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(10, 102, 194, 0.3);
+}
+
+.linkedin-ai-button:active {
+  transform: translateY(0);
+}
+
+.linkedin-ai-button.added {
+  background: linear-gradient(135deg, #057642, #16a75c);
+  cursor: default;
+}
+
+.linkedin-ai-button.added:hover {
+  background: linear-gradient(135deg, #057642, #16a75c);
+  transform: none;
+  box-shadow: none;
+}
+
+.linkedin-ai-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.linkedin-ai-button svg {
+  flex-shrink: 0;
+}
+
+/* Notification styles */
+.linkedin-ai-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  z-index: 10000;
+  animation: slideIn 0.3s ease-out;
+}
+
+.linkedin-ai-notification.success {
+  background: linear-gradient(135deg, #057642, #16a75c);
+}
+
+.linkedin-ai-notification.error {
+  background: linear-gradient(135deg, #cc1016, #d73502);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

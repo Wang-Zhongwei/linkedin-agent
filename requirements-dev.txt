@@ -1,0 +1,25 @@
+# Development and code quality tools
+flake8>=7.0.0
+flake8-pyproject>=1.2.0
+flake8-docstrings>=1.7.0
+flake8-bugbear>=23.12.2
+flake8-comprehensions>=3.14.0
+black>=23.12.1
+isort>=5.13.2
+bandit>=1.7.5
+pre-commit>=3.6.0
+
+# Auto-fixing tools
+autoflake>=2.2.1
+pyupgrade>=3.15.0
+docformatter>=1.7.5
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+httpx>=0.25.0  # For testing FastAPI endpoints
+
+# Type checking
+mypy>=1.8.0
+types-python-dateutil>=2.8.0
